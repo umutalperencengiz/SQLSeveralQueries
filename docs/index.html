@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COM2058 · SQL Labs — eight labs, one query engine</title>
+  <meta name="description" content="The COM2058 database workbook as a runnable playground: eight labs, 19 tables and 51 SQL queries executed in your browser. Original handouts included.">
+  <meta name="theme-color" content="#070b10">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://umutalperencengiz.github.io/SQLSeveralQueries/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="COM2058 · SQL Labs">
+  <meta property="og:title" content="COM2058 · SQL Labs — eight labs, one query engine">
+  <meta property="og:description" content="Every SQL exercise from the COM2058 workbook, runnable in your browser. No MySQL install required.">
+  <meta property="og:url" content="https://umutalperencengiz.github.io/SQLSeveralQueries/">
+  <meta property="og:image" content="https://umutalperencengiz.github.io/SQLSeveralQueries/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The COM2058 SQL Labs hero: eight labs, one query engine, with a sample query result.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="COM2058 · SQL Labs">
+  <meta name="twitter:description" content="Eight database labs, 19 tables, 51 runnable queries.">
+  <meta name="twitter:image" content="https://umutalperencengiz.github.io/SQLSeveralQueries/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="COM2058 SQL Labs, back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5.5" rx="7" ry="3"></ellipse>
+            <path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path>
+            <path d="M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path>
+          </svg>
+        </span>
+        <span>
+          <strong>COM2058</strong>
+          <small>SQL lab archive</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Sections">
+        <a href="#console">Console</a>
+        <a href="#labs">Labs</a>
+        <a href="#schema">Schema</a>
+        <a href="#reference">Reference</a>
+        <a href="#downloads">Downloads</a>
+        <a class="nav-github" href="https://github.com/umutalperencengiz/SQLSeveralQueries" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Ankara University · Computer Engineering · COM2058</p>
+            <h1>Eight labs.<br><span class="accent">One query engine.</span></h1>
+            <p class="lede">The complete database workbook, rebuilt as a runnable playground. Every exercise, every table and every query from the original handouts — executed by a real SQLite engine <strong>right in the browser</strong>. No MySQL install, no setup.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#console">
+                Open the console
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+              </a>
+              <a class="btn btn-ghost" href="#labs">Browse the eight labs</a>
+            </div>
+            <dl class="hero-stats">
+              <div><dt>Labs</dt><dd><span>08</span></dd></div>
+              <div><dt>Tables</dt><dd>19</dd></div>
+              <div><dt>Queries</dt><dd>51</dd></div>
+              <div><dt>Install</dt><dd>0</dd></div>
+            </dl>
+          </div>
+
+          <div class="hero-art">
+            <div class="float-card float-card-a" aria-hidden="true">
+              <span class="float-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 10 11 4 5"></path><path d="m12 19 8 0"></path></svg>
+              </span>
+              <span><b>51 queries</b> loaded</span>
+            </div>
+
+            <div class="terminal" aria-label="Example SQL query and its result">
+              <div class="terminal-bar">
+                <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="terminal-title">com2058 / staff.sql</span>
+                <span class="live-pill">engine live</span>
+              </div>
+              <pre class="terminal-code"><span class="tok-kw">SELECT</span> name, team, salary
+<span class="tok-kw">FROM</span> staff
+<span class="tok-kw">WHERE</span> salary <span class="tok-punc">&gt;</span> <span class="tok-num">40000</span>
+<span class="tok-kw">ORDER BY</span> salary <span class="tok-kw">DESC</span>;</pre>
+              <div class="terminal-result">
+                <div class="terminal-result-head"><span>3 rows</span><b>0.31 ms</b></div>
+                <table class="terminal-table">
+                  <thead><tr><th>name</th><th>team</th><th>salary</th></tr></thead>
+                  <tbody>
+                    <tr><td>MERRICK</td><td>RESEARCH</td><td class="num">47,000</td></tr>
+                    <tr><td>MEZA</td><td>COLLECTIONS</td><td class="num">43,000</td></tr>
+                    <tr><td>PRECOURT</td><td>PR</td><td class="num">41,000</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="float-card float-card-b" aria-hidden="true">
+              <span class="float-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="3"></ellipse><path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path><path d="M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path></svg>
+              </span>
+              <span><b>SQLite 3</b> · in-browser</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="clause-strip" aria-hidden="true">
+          <span><em>SELECT</em></span>
+          <span><em>WHERE</em></span>
+          <span><em>GROUP BY</em></span>
+          <span><em>HAVING</em></span>
+          <span><em>JOIN</em></span>
+          <span><em>UNION</em></span>
+          <span><em>EXISTS</em></span>
+          <span><em>ORDER BY</em></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="console">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="num">01</span> / Query console</p>
+          <h2>Ask the database yourself.</h2>
+          <p>Pick a worked query from the rail or write your own. The engine is the real thing — SQLite compiled to WebAssembly — loaded with every table from the labs. Press Run and the grid fills in; nothing leaves this page.</p>
+        </div>
+
+        <div class="console-shell reveal">
+          <aside class="query-rail" aria-label="Query library">
+            <div class="rail-head">
+              <div class="rail-kicker"><span>Query library</span><b id="query-count">51</b></div>
+              <label class="search-box">
+                <span class="sr-only" hidden>Search queries</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.4-3.4"></path></svg>
+                <input type="search" id="query-search" placeholder="Search 51 queries…" autocomplete="off" spellcheck="false" aria-label="Search queries">
+              </label>
+            </div>
+            <div class="rail-filters" id="lab-filters" aria-label="Filter by lab"></div>
+            <div class="query-list" id="query-list">
+              <p class="rail-empty">Loading the query library…</p>
+            </div>
+          </aside>
+
+          <div class="console-main">
+            <div class="editor-panel">
+              <div class="editor-bar">
+                <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="editor-context" id="editor-context">console.sql</span>
+                <div class="editor-actions">
+                  <button class="icon-btn" id="db-reset" type="button" title="Reload the seed database">Reset DB</button>
+                  <button class="run-btn" id="run-query" type="button" disabled>
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                    Run query <kbd>Ctrl ↵</kbd>
+                  </button>
+                </div>
+              </div>
+              <div class="editor-wrap">
+                <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+                <textarea id="sql-editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="SQL query editor">SELECT student_name, student_id
+FROM students
+WHERE gpa &gt; 3.00;</textarea>
+              </div>
+              <div class="editor-foot">
+                <span>SQLite 3 · in-browser</span>
+                <span class="engine-state" id="engine-state">booting engine…</span>
+              </div>
+            </div>
+
+            <div class="output-panel">
+              <div class="output-bar">
+                <span class="result-status" id="result-status" aria-live="polite">Waiting for the engine</span>
+                <div class="result-actions">
+                  <button class="icon-btn" id="copy-result" type="button" disabled>Copy</button>
+                  <button class="icon-btn" id="download-csv" type="button" disabled>CSV ↓</button>
+                </div>
+              </div>
+              <div class="result-area" id="result-area">
+                <div class="result-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="3"></ellipse><path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path><path d="M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path></svg>
+                  <strong>SELECT something</strong>
+                  <span>The result grid will appear here. Try a query from the library on the left.</span>
+                </div>
+              </div>
+              <div class="explain">
+                <span class="explain-label">What it does</span>
+                <p id="query-note">The engine is loading. This takes a moment on the first visit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="console-footnote">The demo uses SQLite syntax. The handouts were written for MySQL; the lab queries here are adapted where the two dialects differ. Press <code>Ctrl</code> + <code>Enter</code> to run. Your edits live only in this tab — <code>Reset DB</code> restores the original rows.</p>
+      </div>
+    </section>
+
+    <section class="section" id="labs">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="num">02</span> / The workbook</p>
+          <h2>Eight labs, all the way through.</h2>
+          <p>From the first <code>CREATE TABLE</code> to relational division on the COMPANY schema. Each card lists the brief, the key idea, and every exercise with a query you can load straight into the console.</p>
+        </div>
+        <div class="lab-index" id="lab-index" aria-label="Jump to a lab"></div>
+        <div class="lab-list" id="labs-list">
+          <noscript><p class="noscript">The lab cards need JavaScript to render. The original DOCX and PDF files are available in the <a href="#downloads">downloads</a> section.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schema">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="num">03</span> / Schema browser</p>
+          <h2>Nineteen tables, one map.</h2>
+          <p>Every table that powers the console, grouped by lab. Open one to inspect its columns, keys, foreign-key links, sample rows and the exact <code>CREATE</code> statement.</p>
+        </div>
+        <div class="schema-shell reveal">
+          <aside class="schema-list" id="schema-list" aria-label="Tables">
+            <p class="rail-empty">Booting the schema…</p>
+          </aside>
+          <div class="schema-detail" id="schema-detail">
+            <div class="schema-placeholder">
+              <strong>Waiting for the engine</strong>
+              <span>The table list, columns and sample rows will appear as soon as the database is ready.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reference">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="num">04</span> / Reference</p>
+          <h2>The clauses, side by side.</h2>
+          <p>A compact cheat sheet for everything the labs cover. Each card has a working example — load it into the console and watch the rows change.</p>
+        </div>
+
+        <div class="ref-grid reveal">
+          <article class="ref-card">
+            <div class="ref-head"><h3>SELECT · FROM</h3><span>projection</span></div>
+            <pre><code class="sql-snippet">SELECT student_name, age
+FROM students;</code></pre>
+            <p>Choose columns, then name the table. <code>*</code> returns every column; listing them is clearer and faster.</p>
+            <button class="ref-run" type="button" data-query="l3-1">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>WHERE</h3><span>row filter</span></div>
+            <pre><code class="sql-snippet">SELECT amount, check_id
+FROM checks
+WHERE payee = 'TCDD';</code></pre>
+            <p>Keep only the rows that make the expression true. Text literals use single quotes.</p>
+            <button class="ref-run" type="button" data-query="l2-tcdd">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>DISTINCT</h3><span>unique rows</span></div>
+            <pre><code class="sql-snippet">SELECT DISTINCT payee
+FROM checks
+WHERE amount &gt; 200;</code></pre>
+            <p>Remove duplicate <em>result</em> rows. It does not delete anything from the table.</p>
+            <button class="ref-run" type="button" data-query="l2-ex3">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>LIKE</h3><span>pattern match</span></div>
+            <pre><code class="sql-snippet">SELECT *
+FROM checks
+WHERE LOWER(remarks) LIKE '%car%';</code></pre>
+            <p><code>%</code> matches any sequence, <code>_</code> matches one character. <code>LOWER</code> makes it case-insensitive everywhere.</p>
+            <button class="ref-run" type="button" data-query="l2-ex2">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>IN · BETWEEN</h3><span>sets &amp; ranges</span></div>
+            <pre><code class="sql-snippet">SELECT *
+FROM friends
+WHERE state IN ('CA', 'CO', 'LA');</code></pre>
+            <p><code>IN</code> is shorthand for a chain of ORs. <code>BETWEEN 25 AND 200</code> is an inclusive range.</p>
+            <button class="ref-run" type="button" data-query="l2-in">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>ORDER BY</h3><span>presentation</span></div>
+            <pre><code class="sql-snippet">SELECT *
+FROM checks
+ORDER BY amount DESC;</code></pre>
+            <p>Sort the result. <code>ASC</code> is the default; <code>DESC</code> reverses it. Add a second key to break ties.</p>
+            <button class="ref-run" type="button" data-query="l2-ex4">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>Aggregates</h3><span>one value</span></div>
+            <pre><code class="sql-snippet">SELECT ROUND(AVG(age), 2) AS avg_age,
+       ROUND(AVG(gpa), 2) AS avg_gpa
+FROM students;</code></pre>
+            <p><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code> and <code>MAX</code> collapse many rows into one.</p>
+            <button class="ref-run" type="button" data-query="l3-5">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>GROUP BY · HAVING</h3><span>per group</span></div>
+            <pre><code class="sql-snippet">SELECT team, ROUND(AVG(salary), 2) AS avg
+FROM staff
+GROUP BY team
+HAVING AVG(salary) &lt; 39000;</code></pre>
+            <p><code>GROUP BY</code> makes one row per group; <code>HAVING</code> filters those groups after aggregation.</p>
+            <button class="ref-run" type="button" data-query="l4-ex2">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>JOIN</h3><span>combine tables</span></div>
+            <pre><code class="sql-snippet">SELECT c.name, SUM(o.quantity * p.price) AS total
+FROM customer c
+JOIN orders o ON o.name = c.name
+JOIN part p ON p.partnum = o.partnum
+GROUP BY c.name;</code></pre>
+            <p>Walk from key to key. <code>LEFT JOIN</code> keeps unmatched rows; plain <code>JOIN</code> drops them.</p>
+            <button class="ref-run" type="button" data-query="l6-2">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>Subquery</h3><span>query inside</span></div>
+            <pre><code class="sql-snippet">SELECT MAX(age) AS oldest
+FROM student
+WHERE major = 'History'
+   OR snum IN (
+     SELECT snum FROM enrolled WHERE cname = 'MAT107'
+   );</code></pre>
+            <p>A subquery can feed <code>IN</code>, <code>EXISTS</code> or a comparison. It runs in the context of the outer query.</p>
+            <button class="ref-run" type="button" data-query="l5-2">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>UNION</h3><span>stack results</span></div>
+            <pre><code class="sql-snippet">SELECT name FROM class WHERE room = 'R128'
+UNION
+SELECT cname FROM enrolled WHERE snum = 1234;</code></pre>
+            <p>Stack two compatible result sets. <code>UNION</code> removes duplicates; <code>UNION ALL</code> keeps them.</p>
+            <button class="ref-run" type="button" data-sql="SELECT name AS result FROM class WHERE room = 'R128' UNION SELECT cname AS result FROM enrolled WHERE snum = 1234 ORDER BY result;">Run example →</button>
+          </article>
+
+          <article class="ref-card">
+            <div class="ref-head"><h3>EXISTS</h3><span>division</span></div>
+            <pre><code class="sql-snippet">SELECT f.fname
+FROM faculty f
+WHERE NOT EXISTS (
+  SELECT 1 FROM class c
+  WHERE NOT EXISTS (
+    SELECT 1 FROM class c2
+    WHERE c2.fid = f.fid AND c2.room = c.room
+  )
+);</code></pre>
+            <p>Double <code>NOT EXISTS</code> means “for all”: no room exists where this teacher has no class.</p>
+            <button class="ref-run" type="button" data-query="l5-5">Run example →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="downloads">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="num">05</span> / Downloads</p>
+          <h2>Take the originals with you.</h2>
+          <p>The untouched lab handouts, in DOCX and PDF, plus the reconstructed database as SQLite and plain SQL. Nothing here has been edited — the interactive layer sits on top.</p>
+        </div>
+
+        <div class="downloads-grid reveal">
+          <div class="download-list">
+            <div class="download-row">
+              <span class="dl-no">01</span>
+              <div><div class="dl-title">Create it, print it</div><div class="dl-sub">MySQL command line · Workbench · CREATE / INSERT / SELECT</div></div>
+              <div class="dl-links"><a class="dl-link" href="assets/labs/COM2058_LAB1.docx" download>DOCX</a><a class="dl-link" href="assets/labs/COM2058_LAB1.pdf" download>PDF</a></div>
+            </div>
+            <div class="download-row">
+              <span class="dl-no">02</span>
+              <div><div class="dl-title">The CHECKS table</div><div class="dl-sub">SELECT · WHERE · LIKE · IN · BETWEEN · ORDER BY</div></div>
+              <div class="dl-links"><a class="dl-link" href="assets/labs/COM2058_LAB2.docx" download>DOCX</a><a class="dl-link" href="assets/labs/COM2058_LAB2.pdf" download>PDF</a></div>
+            </div>
+            <div class="download-row">
+              <span class="dl-no">03</span>
+              <div><div class="dl-title">Aggregate questions</div><div class="dl-sub">AVG · MAX · GPA · sorting students</div></div>
+              <div class="dl-links"><a class="dl-link" href="assets/labs/COM2058_LAB3.docx" download>DOCX</a><a class="dl-link" href="assets/labs/COM2058_LAB3.pdf" download>PDF</a></div>
+            </div>
+            <div class="download-row">
+              <span class="dl-no">04</span>
+              <div><div class="dl-title">Group by team</div><div class="dl-sub">GROUP BY · HAVING · salaries and sick leave</div></div>
+              <div class="dl-links"><a class="dl-link" href="assets/labs/COM2058_LAB4.docx" download>DOCX</a><a class="dl-link" href="assets/labs/COM2058_LAB4.pdf" download>PDF</a></div>
+            </div>
+            <div class="download-row">
+              <span class="dl-no">05</span>
+              <div><div class="dl-title">A tiny university</div><div class="dl-sub">Joins · subqueries · relational division</div></div>
+              <div class="dl-links"><a class="dl-link" href="assets/labs/COM2058_LAB5.docx" download>DOCX</a><a class="dl-link" href="assets/labs/COM2058_LAB5.pdf" download>PDF</a></div>
+            </div>
+            <div class="download-row">
+              <span class="dl-no">06</span>
+              <div><div class="dl-title">The bike shop</div><div class="dl-sub">Three-table joins · revenue · SUM</div></div>
+              <div class="dl-links"><a class="dl-link" href="assets/labs/COM2058_LAB6.docx" download>DOCX</a><a class="dl-link" href="assets/labs/COM2058_LAB6.pdf" download>PDF</a></div>
+            </div>
+            <div class="download-row">
+              <span class="dl-no">07</span>
+              <div><div class="dl-title">Design first</div><div class="dl-sub">ER modelling · cardinality · two design briefs</div></div>
+              <div class="dl-links"><a class="dl-link" href="assets/labs/COM2058_LAB7.docx" download>DOCX</a><a class="dl-link" href="assets/labs/COM2058_LAB7.pdf" download>PDF</a></div>
+            </div>
+            <div class="download-row">
+              <span class="dl-no">08</span>
+              <div><div class="dl-title">Relational algebra</div><div class="dl-sub">COMPANY schema · division · set difference</div></div>
+              <div class="dl-links"><a class="dl-link" href="assets/labs/COM2058_LAB8.docx" download>DOCX</a><a class="dl-link" href="assets/labs/COM2058_LAB8.pdf" download>PDF</a></div>
+            </div>
+          </div>
+
+          <aside class="data-card">
+            <p class="eyebrow">Raw data</p>
+            <h3>The database itself.</h3>
+            <p>All 19 tables, reconstructed from the lab documents and ready to import. The SQLite file opens in any client; the seed file is plain SQL.</p>
+            <div class="data-links">
+              <a class="data-link" href="assets/data/com2058.sqlite" download><span>com2058.sqlite</span><span>SQLite</span></a>
+              <a class="data-link" href="assets/data/seed.sql" download><span>seed.sql</span><span>SQL</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5.5" rx="7" ry="3"></ellipse>
+              <path d="M5 5.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path>
+              <path d="M5 11.5v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path>
+            </svg>
+          </span>
+          <span><strong>COM2058</strong><small>SQL lab archive</small></span>
+        </div>
+        <p class="footer-note">An unofficial interactive study companion built from the COM2058 database lab handouts (Ankara University, Computer Engineering). The original documents are included unchanged. The examples run on SQLite, a close relative of MySQL; where the dialects diverge, the site follows SQLite.</p>
+      </div>
+      <div class="footer-meta">
+        <a href="https://github.com/umutalperencengiz/SQLSeveralQueries" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        <span>sql.js · WebAssembly</span>
+        <span>Built for learning, not for grading</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure preview" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close figure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/vendor/sql-wasm.js"></script>
+  <script src="assets/js/console.js"></script>
+</body>
+</html>
